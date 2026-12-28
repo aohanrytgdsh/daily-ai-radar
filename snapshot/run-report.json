@@ -1,6 +1,6 @@
 {
   "schema": "open-radar-actions-report/v1",
-  "startedAt": "2026-12-28T16:04:35.493Z",
+  "startedAt": "2026-12-28T17:06:00.560Z",
   "mode": "online",
   "dryRun": false,
   "outDir": "snapshot/",
@@ -10,7 +10,7 @@
       "q": "stars:>2000 agent",
       "ok": true,
       "status": 200,
-      "total": 1839,
+      "total": 1840,
       "got": 20,
       "error": null,
       "rateRemaining": "29"
@@ -20,7 +20,7 @@
       "q": "stars:>1000 automation",
       "ok": true,
       "status": 200,
-      "total": 696,
+      "total": 697,
       "got": 20,
       "error": null,
       "rateRemaining": "28"
@@ -40,7 +40,7 @@
       "q": "stars:>1000 llm",
       "ok": true,
       "status": 200,
-      "total": 2146,
+      "total": 2148,
       "got": 20,
       "error": null,
       "rateRemaining": "26"
@@ -50,7 +50,7 @@
       "q": "agent created:>2026-11-13 stars:>50",
       "ok": true,
       "status": 200,
-      "total": 1211,
+      "total": 1217,
       "got": 20,
       "error": null,
       "rateRemaining": "25"
@@ -60,7 +60,7 @@
       "q": "agent pushed:>2026-11-13 stars:>1000",
       "ok": true,
       "status": 200,
-      "total": 2100,
+      "total": 2103,
       "got": 20,
       "error": null,
       "rateRemaining": "24"
@@ -70,7 +70,7 @@
       "q": "topic:mcp stars:>100",
       "ok": true,
       "status": 200,
-      "total": 4217,
+      "total": 4219,
       "got": 20,
       "error": null,
       "rateRemaining": "23"
@@ -80,7 +80,7 @@
       "q": "topic:agent-skills stars:>30",
       "ok": true,
       "status": 200,
-      "total": 3337,
+      "total": 3338,
       "got": 20,
       "error": null,
       "rateRemaining": "22"
@@ -109,11 +109,12 @@
   "redactionHits": {},
   "rateLimit": {
     "remaining": "20",
-    "reset": "1798473935"
+    "reset": "1798477620"
   },
   "errors": [],
-  "finishedAt": "2026-12-28T16:05:07.786Z",
-  "elapsedMs": 32293,
+  "source": "GitHub Search API（公开元数据，Actions 定时采集）",
+  "finishedAt": "2026-12-28T17:06:58.927Z",
+  "elapsedMs": 58367,
   "counts": {
     "total": 146,
     "S": 112,
