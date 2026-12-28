@@ -1,33 +1,127 @@
 {
   "schema": "open-radar-actions-report/v1",
-  "startedAt": "2026-12-28T14:56:37.331Z",
-  "mode": "fixture",
+  "startedAt": "2026-12-28T16:04:35.493Z",
+  "mode": "online",
   "dryRun": false,
   "outDir": "snapshot/",
   "queries": [
     {
-      "tag": "fixture",
-      "q": "(offline-fixture; no network request)",
+      "tag": "AI Agent（高星）",
+      "q": "stars:>2000 agent",
       "ok": true,
-      "total": 146,
-      "got": 146
+      "status": 200,
+      "total": 1839,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "29"
+    },
+    {
+      "tag": "自动化（高星）",
+      "q": "stars:>1000 automation",
+      "ok": true,
+      "status": 200,
+      "total": 696,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "28"
+    },
+    {
+      "tag": "语音/视频工具（高星）",
+      "q": "stars:>1000 voice",
+      "ok": true,
+      "status": 200,
+      "total": 261,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "27"
+    },
+    {
+      "tag": "本地推理（高星）",
+      "q": "stars:>1000 llm",
+      "ok": true,
+      "status": 200,
+      "total": 2146,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "26"
+    },
+    {
+      "tag": "近45天新项目",
+      "q": "agent created:>2026-11-13 stars:>50",
+      "ok": true,
+      "status": 200,
+      "total": 1211,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "25"
+    },
+    {
+      "tag": "近45天活跃",
+      "q": "agent pushed:>2026-11-13 stars:>1000",
+      "ok": true,
+      "status": 200,
+      "total": 2100,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "24"
+    },
+    {
+      "tag": "MCP",
+      "q": "topic:mcp stars:>100",
+      "ok": true,
+      "status": 200,
+      "total": 4217,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "23"
+    },
+    {
+      "tag": "Agent Skills",
+      "q": "topic:agent-skills stars:>30",
+      "ok": true,
+      "status": 200,
+      "total": 3337,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "22"
+    },
+    {
+      "tag": "语音克隆",
+      "q": "topic:voice-cloning stars:>50",
+      "ok": true,
+      "status": 200,
+      "total": 203,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "21"
+    },
+    {
+      "tag": "本地推理",
+      "q": "topic:local-llm stars:>100",
+      "ok": true,
+      "status": 200,
+      "total": 374,
+      "got": 20,
+      "error": null,
+      "rateRemaining": "20"
     }
   ],
   "redactionHits": {},
-  "rateLimit": null,
+  "rateLimit": {
+    "remaining": "20",
+    "reset": "1798473935"
+  },
   "errors": [],
-  "source": "GitHub Search API（无 token，规则初判）",
-  "sourceFetchedAt": "2026-12-25T23:20:25.940Z",
-  "finishedAt": "2026-12-28T14:56:37.440Z",
-  "elapsedMs": 109,
+  "finishedAt": "2026-12-28T16:05:07.786Z",
+  "elapsedMs": 32293,
   "counts": {
     "total": 146,
-    "S": 91,
-    "A": 40,
-    "B": 15,
-    "green": 109,
-    "yellow": 22,
-    "red": 15
+    "S": 112,
+    "A": 31,
+    "B": 3,
+    "green": 110,
+    "yellow": 14,
+    "red": 22
   },
   "repoCount": 146
 }
