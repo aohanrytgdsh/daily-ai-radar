@@ -1,0 +1,66 @@
+name: Radar fetch (read-only public API)
+
+# 北京 07:20（UTC 23:20，前一天）每日一次；GitHub 的 cron 在高峰可能延迟数分钟，属正常。
+# 也可在 Actions 页面点 “Run workflow” 手动补跑。
+on:
+  schedule:
+    - cron: '20 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # 用于把新快照提交回仓库
+  pages: write     # 仅当启用 Pages 部署时使用
+  id-token: write
+
+concurrency:
+  group: radar-fetch
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch public radar snapshot (read-only)
+        env:
+          # GitHub 内置 token，由平台自动注入，作业结束即失效；无需在仓库配置任何密钥。
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-radar.mjs
+
+      - name: Commit snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshot
+          if git diff --cached --quiet; then
+            echo "快照无变化，不提交。"
+          else
+            git commit -m "chore(radar): snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      # 可选：把 snapshot/ 发布为 GitHub Pages 公网网页。
+      # 默认关闭：在仓库 Settings → Secrets and variables → Actions → Variables
+      # 新增变量 ENABLE_PAGES=true 后，本步骤才会执行（首次也可先在 Settings → Pages 选 GitHub Actions）。
+      - name: Setup Pages (optional)
+        if: vars.ENABLE_PAGES == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact (optional)
+        if: vars.ENABLE_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: snapshot
+
+      - name: Deploy to GitHub Pages (optional)
+        if: vars.ENABLE_PAGES == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

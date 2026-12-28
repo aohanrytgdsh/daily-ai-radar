@@ -1,0 +1,33 @@
+{
+  "schema": "open-radar-actions-report/v1",
+  "startedAt": "2026-12-28T14:56:37.331Z",
+  "mode": "fixture",
+  "dryRun": false,
+  "outDir": "snapshot/",
+  "queries": [
+    {
+      "tag": "fixture",
+      "q": "(offline-fixture; no network request)",
+      "ok": true,
+      "total": 146,
+      "got": 146
+    }
+  ],
+  "redactionHits": {},
+  "rateLimit": null,
+  "errors": [],
+  "source": "GitHub Search API（无 token，规则初判）",
+  "sourceFetchedAt": "2026-12-25T23:20:25.940Z",
+  "finishedAt": "2026-12-28T14:56:37.440Z",
+  "elapsedMs": 109,
+  "counts": {
+    "total": 146,
+    "S": 91,
+    "A": 40,
+    "B": 15,
+    "green": 109,
+    "yellow": 22,
+    "red": 15
+  },
+  "repoCount": 146
+}
