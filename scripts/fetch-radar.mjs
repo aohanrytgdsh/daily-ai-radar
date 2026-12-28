@@ -1,6 +1,6 @@
 'use strict';
 /*
- * 开源项目雷达 · GitHub Actions 定时采集器（只读公开 API，零密钥 / 不绑卡）
+ * 每日 AI 雷达 · GitHub Actions 定时采集器（只读公开 API，零密钥 / 不绑卡）
  * ------------------------------------------------------------------
  * 做三件事：
  *   1) 在线模式：只读调用 GitHub Search API（公开仓库元数据），10 组查询，礼貌限速；
@@ -249,7 +249,7 @@ function renderHtml(snap) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>开源项目雷达 · Actions 定时快照</title>
+<title>每日 AI 雷达 · 开源好项目自动扫描看板</title>
 <style>
 :root{--bg:#0a1120;--card:#121f38;--card2:#0f1a30;--line:#20314f;--txt:#e8f1ff;--mut:#93a7c7;--dim:#64789c;--cyan:#38e1ff;--amber:#ffc857;--green:#3ddc97;--red:#ff6b6b;--purple:#9d8cff;--blue:#5b8cff}
 *{box-sizing:border-box}body{margin:0;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;background:radial-gradient(1200px 600px at 80% -10%,#14305c 0,transparent 60%),radial-gradient(900px 500px at -10% 0,#1a2350 0,transparent 55%),var(--bg)}
@@ -289,8 +289,8 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 <body>
 <div class="wrap">
 <header class="top">
-  <div><h1>开源项目雷达 <span class="dot">●</span> Actions 定时快照</h1>
-  <div class="sub">OPEN-SOURCE RADAR · GITHUB ACTIONS READ-ONLY SNAPSHOT</div></div>
+  <div><h1>每日 AI 雷达 <span class="dot">●</span> 开源好项目自动扫描看板</h1>
+  <div class="sub">DAILY AI RADAR · OPEN-SOURCE PROJECTS · GITHUB ACTIONS READ-ONLY SNAPSHOT</div></div>
   <div class="badges"><span class="badge live">只读公开 API</span><span class="badge warn">规则初判 v0.1-draft · 待抽检</span></div>
 </header>
 <p class="meta-line" id="metaLine"></p>
@@ -460,6 +460,8 @@ async function main() {
     queries: queryMeta,
     repos
   };
+  // 让运行报告的来源字段与快照保持一致（在线模式原先漏填，导致 run-report.json 的 source 为空）
+  report.source = snap.source;
 
   report.finishedAt = new Date().toISOString();
   report.elapsedMs = new Date(report.finishedAt) - startedAt;
