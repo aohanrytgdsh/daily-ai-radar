@@ -1,6 +1,6 @@
 {
   "schema": "open-radar-actions-report/v1",
-  "startedAt": "2027-01-01T03:51:47.730Z",
+  "startedAt": "2027-01-02T03:33:22.064Z",
   "mode": "online",
   "dryRun": false,
   "outDir": "snapshot/",
@@ -10,7 +10,7 @@
       "q": "stars:>2000 agent",
       "ok": true,
       "status": 200,
-      "total": 1864,
+      "total": 1869,
       "got": 20,
       "error": null,
       "rateRemaining": "29"
@@ -20,7 +20,7 @@
       "q": "stars:>1000 automation",
       "ok": true,
       "status": 200,
-      "total": 699,
+      "total": 701,
       "got": 20,
       "error": null,
       "rateRemaining": "28"
@@ -30,7 +30,7 @@
       "q": "stars:>1000 voice",
       "ok": true,
       "status": 200,
-      "total": 263,
+      "total": 267,
       "got": 20,
       "error": null,
       "rateRemaining": "27"
@@ -40,27 +40,27 @@
       "q": "stars:>1000 llm",
       "ok": true,
       "status": 200,
-      "total": 2156,
+      "total": 2158,
       "got": 20,
       "error": null,
       "rateRemaining": "26"
     },
     {
       "tag": "近45天新项目",
-      "q": "agent created:>2026-11-17 stars:>50",
+      "q": "agent created:>2026-11-18 stars:>50",
       "ok": true,
       "status": 200,
-      "total": 1190,
+      "total": 1216,
       "got": 20,
       "error": null,
       "rateRemaining": "25"
     },
     {
       "tag": "近45天活跃",
-      "q": "agent pushed:>2026-11-17 stars:>1000",
+      "q": "agent pushed:>2026-11-18 stars:>1000",
       "ok": true,
       "status": 200,
-      "total": 2131,
+      "total": 2142,
       "got": 20,
       "error": null,
       "rateRemaining": "24"
@@ -70,7 +70,7 @@
       "q": "topic:mcp stars:>100",
       "ok": true,
       "status": 200,
-      "total": 4300,
+      "total": 4321,
       "got": 20,
       "error": null,
       "rateRemaining": "23"
@@ -80,7 +80,7 @@
       "q": "topic:agent-skills stars:>30",
       "ok": true,
       "status": 200,
-      "total": 3423,
+      "total": 3438,
       "got": 20,
       "error": null,
       "rateRemaining": "22"
@@ -100,7 +100,7 @@
       "q": "topic:local-llm stars:>100",
       "ok": true,
       "status": 200,
-      "total": 385,
+      "total": 387,
       "got": 20,
       "error": null,
       "rateRemaining": "20"
@@ -109,12 +109,12 @@
   "redactionHits": {},
   "rateLimit": {
     "remaining": "20",
-    "reset": "1798775567"
+    "reset": "1798860862"
   },
   "errors": [],
   "source": "GitHub Search API（公开元数据，Actions 定时采集）",
-  "finishedAt": "2027-01-01T03:52:19.179Z",
-  "elapsedMs": 31449,
+  "finishedAt": "2027-01-02T03:33:53.637Z",
+  "elapsedMs": 31573,
   "counts": {
     "total": 145,
     "S": 114,
